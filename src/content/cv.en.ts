@@ -17,9 +17,9 @@ export const cvEn: CVData = {
       note: 'Primary employment',
       projects: [
         {
-          name: 'Mashhad Municipality | Municipal platforms',
+          name: 'Mashhad Municipality | Smart city platforms',
           bullets: [
-            'Currently lead technical delivery across all Mashhad municipal projects, including the Citizen App (Shahreman), Citizens’ Club, IPG, merchant and wallet platforms.',
+            'Currently lead technical delivery across all Mashhad municipal smart city projects, including the Citizen App (Shahreman), Citizens’ Club, IPG, merchant and wallet platforms.',
             'Led delivery of the City Super App for approximately one year, coordinating engineering, product, design, accounting and QA leads.',
             'Manage sprint planning, architecture reviews, mentoring and stakeholder requirements while contributing to implementation. Previously managed developers on the Mashhad and Yazd Citizens’ Club projects for approximately two years.',
           ],
@@ -60,6 +60,14 @@ export const cvEn: CVData = {
             'Developed Go services using Fiber, Echo, gRPC, MySQL, MongoDB, Redis and Kafka.',
             'Built a runtime configuration subsystem with metadata-driven settings, Redis caching, optimistic locking and audit logging.',
             'Improved API data isolation, added Redis caching for dashboard KPIs and integrated dependency reporting into CI.',
+          ],
+        },
+        {
+          name: 'Early projects | Websites, streaming platforms and services',
+          bullets: [
+            'Built the backend for the XVision, TCL and Goldiran websites.',
+            'Developed the backend for the Moodio streaming platform and for Wemeto, a streaming, ticket and album selling platform.',
+            'Built the Mobinnet shortlink service.',
           ],
         },
       ],

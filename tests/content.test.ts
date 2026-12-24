@@ -90,6 +90,24 @@ describe('bilingual CV content', () => {
     expect(cvByLanguage.fa.focusAreas).toEqual(['Go', 'فول‌استک', 'فرانت‌اند', 'توسعه با کمک هوش مصنوعی'])
   })
 
+  it('pins the early AEC projects and the smart city naming', () => {
+    const enProjects = cvByLanguage.en.roles[0].projects!
+    expect(enProjects[0].name).toBe('Mashhad Municipality | Smart city platforms')
+    const early = enProjects.at(-1)!
+    expect(early.name).toBe('Early projects | Websites, streaming platforms and services')
+    expect(early.bullets).toEqual([
+      'Built the backend for the XVision, TCL and Goldiran websites.',
+      'Developed the backend for the Moodio streaming platform and for Wemeto, a streaming, ticket and album selling platform.',
+      'Built the Mobinnet shortlink service.',
+    ])
+    const faProjects = cvByLanguage.fa.roles[0].projects!
+    expect(faProjects[0].name).toBe('شهرداری مشهد | پلتفرم‌های شهر هوشمند')
+    const faEarly = faProjects.at(-1)!
+    expect(faEarly.name).toBe('پروژه‌های نخست | وب‌سایت‌ها، پلتفرم‌های استریم و سرویس‌ها')
+    expect(faEarly.bullets).toHaveLength(3)
+    expect(faEarly.bullets[2]).toBe('سرویس شورت‌لینک مبین‌نت را ساختم.')
+  })
+
   it('pins contact details in both languages', () => {
     for (const lang of ['en', 'fa'] as const) {
       const { contact } = cvByLanguage[lang]
