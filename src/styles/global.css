@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="lime"] {
+  --cv-bg: #08090a;
+  --cv-surface: #141614;
+  --cv-ink: #f5f5f3;
+  --cv-muted: #8e918d;
+  --cv-accent: #c8ff3d;
+  --cv-brand: #c8ff3d;
+}
+
+[data-theme="cyan"] {
+  --cv-bg: #0b1420;
+  --cv-surface: #12243a;
+  --cv-ink: #f1f7ff;
+  --cv-muted: #8fb3c9;
+  --cv-accent: #22d3ee;
+  --cv-brand: #19334d;
+}
+
+@theme inline {
+  --color-cv-bg: var(--cv-bg);
+  --color-cv-surface: var(--cv-surface);
+  --color-cv-ink: var(--cv-ink);
+  --color-cv-muted: var(--cv-muted);
+  --color-cv-accent: var(--cv-accent);
+  --color-cv-brand: var(--cv-brand);
+  --font-display: "Space Grotesk", "Vazirmatn", system-ui, sans-serif;
+  --font-body: "Space Grotesk", "Vazirmatn", system-ui, sans-serif;
+}
+
+html {
+  background-color: var(--cv-bg);
+  color: var(--cv-ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cv-bg);
+  color: var(--cv-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+[dir="rtl"] {
+  font-family: "Vazirmatn", "Space Grotesk", system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cv-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+}
