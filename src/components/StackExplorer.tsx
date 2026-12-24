@@ -16,7 +16,7 @@ export function StackExplorer({ data }: { data: CVData }) {
 
   return (
     <section id="stack" className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-      <Reveal>
+      <Reveal data-print-hide>
         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-cv-accent">
           {language === 'fa' ? '۰۳ / پلتفرم فناوری' : '03 / Stack Explorer'}
         </p>
@@ -25,7 +25,7 @@ export function StackExplorer({ data }: { data: CVData }) {
         </h2>
       </Reveal>
 
-      <Reveal delay={0.08} className="mt-8 flex flex-wrap gap-2">
+      <Reveal data-print-hide delay={0.08} className="mt-8 flex flex-wrap gap-2">
         <button
           type="button"
           aria-pressed={activeGroup === 'all'}
@@ -55,7 +55,18 @@ export function StackExplorer({ data }: { data: CVData }) {
         ))}
       </Reveal>
 
-      <div data-testid="skill-panels" className="mt-8 grid gap-4 md:grid-cols-2">
+      <div data-print-only className="print-skills">
+        <div className="print-project-title">
+          {language === 'fa' ? 'مهارت‌های فنی' : 'Technical skills'}
+        </div>
+        {data.skillGroups.map((group) => (
+          <p key={group.name} className="print-skill-group">
+            <strong>{group.name}:</strong> {group.items.join(', ')}
+          </p>
+        ))}
+      </div>
+
+      <div data-print-hide data-testid="skill-panels" className="mt-8 grid gap-4 md:grid-cols-2">
         <AnimatePresence mode="popLayout" initial={false}>
           {visibleGroups.map((group) => (
             <motion.div
@@ -83,7 +94,7 @@ export function StackExplorer({ data }: { data: CVData }) {
         </AnimatePresence>
       </div>
 
-      <Reveal delay={0.12} className="mt-14">
+      <Reveal data-print-hide delay={0.12} className="mt-14">
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-cv-muted">
           {language === 'fa' ? 'نقشه فناوری‌های مورد استفاده' : 'Representative technology stack'}
         </p>

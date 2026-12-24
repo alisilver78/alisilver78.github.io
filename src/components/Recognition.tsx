@@ -7,7 +7,7 @@ export function Recognition({ data }: { data: CVData }) {
 
   return (
     <section id="recognition" className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-      <Reveal>
+      <Reveal data-print-hide>
         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-cv-accent">
           {language === 'fa' ? '۰۴ / تحصیلات و تقدیرها' : '04 / Education & Recognition'}
         </p>

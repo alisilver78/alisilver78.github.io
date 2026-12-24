@@ -10,41 +10,52 @@ function ProjectCard({ project }: { project: Project }) {
   const panelId = useId()
 
   return (
-    <div className="rounded-lg border border-cv-ink/10 bg-cv-surface/70 transition-colors hover:border-cv-accent/40">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => setOpen((current) => !current)}
-        className="flex w-full items-center justify-between gap-4 px-4 py-3 text-start text-sm font-semibold text-cv-ink"
-      >
-        <span>{project.name}</span>
-        <span aria-hidden="true" className={`text-cv-accent transition-transform ${open ? 'rotate-45' : ''}`}>
-          +
-        </span>
-      </button>
+    <>
+      <div data-print-hide className="rounded-lg border border-cv-ink/10 bg-cv-surface/70 transition-colors hover:border-cv-accent/40">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((current) => !current)}
+          className="flex w-full items-center justify-between gap-4 px-4 py-3 text-start text-sm font-semibold text-cv-ink"
+        >
+          <span>{project.name}</span>
+          <span aria-hidden="true" className={`text-cv-accent transition-transform ${open ? 'rotate-45' : ''}`}>
+            +
+          </span>
+        </button>
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            key="panel"
-            id={panelId}
-            data-project-panel
-            initial={reduced ? false : { height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={reduced ? undefined : { height: 0, opacity: 0 }}
-            transition={{ duration: reduced ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden"
-          >
-            <ul className="list-disc space-y-2 px-4 pb-4 ps-8 text-sm leading-relaxed text-cv-muted marker:text-cv-accent">
-              {project.bullets.map((bullet) => (
-                <li key={bullet}>{bullet}</li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.div
+              key="panel"
+              id={panelId}
+              data-project-panel
+              initial={reduced ? false : { height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={reduced ? undefined : { height: 0, opacity: 0 }}
+              transition={{ duration: reduced ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+            >
+              <ul className="list-disc space-y-2 px-4 pb-4 ps-8 text-sm leading-relaxed text-cv-muted marker:text-cv-accent">
+                {project.bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      <div data-print-only className="print-project">
+        <div className="print-project-title">{project.name}</div>
+        <ul>
+          {project.bullets.map((bullet) => (
+            <li key={bullet}>{bullet}</li>
+          ))}
+        </ul>
+      </div>
+    </>
   )
 }
 
@@ -53,7 +64,7 @@ export function Experience({ data }: { data: CVData }) {
 
   return (
     <section id="experience" className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-      <Reveal>
+      <Reveal data-print-hide>
         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-cv-accent">
           {language === 'fa' ? '۰۲ / سوابق حرفه‌ای' : '02 / Experience'}
         </p>
@@ -64,9 +75,10 @@ export function Experience({ data }: { data: CVData }) {
 
       <div className="relative mt-12 space-y-12 border-s border-cv-ink/15 ps-8 sm:ps-12">
         {data.roles.map((role, index) => (
-          <Reveal key={`${role.company}-${role.period}`} delay={Math.min(index * 0.05, 0.2)}>
+          <Reveal className="print-role" key={`${role.company}-${role.period}`} delay={Math.min(index * 0.05, 0.2)}>
             <span
               aria-hidden="true"
+              data-print-hide
               className="absolute -start-[5px] top-2 h-2.5 w-2.5 rounded-full bg-cv-accent shadow-[0_0_12px_var(--cv-accent)]"
             />
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">

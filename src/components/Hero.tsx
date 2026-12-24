@@ -60,7 +60,20 @@ export function Hero({ data }: { data: CVData }) {
         style={{ background: 'radial-gradient(circle, var(--cv-accent), transparent 68%)' }}
       />
 
-      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
+      <div data-print-only className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+        <h1>{data.name}</h1>
+        <p className="print-meta">
+          {data.role} · {data.location} · {data.availability}
+        </p>
+        <p className="print-meta" dir="ltr">
+          {data.contact.email} · {data.contact.phone} · {data.contact.linkedin} · {data.contact.github}
+        </p>
+        <p className="print-metrics">
+          {data.metrics.map((metric) => `${metric.exact} ${metric.label}`).join(' · ')}
+        </p>
+      </div>
+
+      <div data-print-hide className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
         <Reveal>
           <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-cv-accent sm:text-sm">
             {data.role}

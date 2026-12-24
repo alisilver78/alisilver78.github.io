@@ -59,9 +59,160 @@ body {
   }
 }
 
+[data-print-only] {
+  display: none;
+}
+
 @media print {
   @page {
     size: A4;
     margin: 14mm;
+  }
+
+  :root,
+  [data-theme="lime"],
+  [data-theme="cyan"] {
+    --cv-bg: #ffffff;
+    --cv-surface: #ffffff;
+    --cv-ink: #111111;
+    --cv-muted: #444444;
+    --cv-accent: #111111;
+    --cv-brand: #111111;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+    color: #111111;
+    font-size: 9.5pt;
+    line-height: 1.4;
+  }
+
+  [dir="rtl"] {
+    font-family: "Vazirmatn", "Space Grotesk", system-ui, sans-serif;
+  }
+
+  [data-print-hide] {
+    display: none !important;
+  }
+
+  [data-print-only] {
+    display: block !important;
+  }
+
+  main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  section {
+    padding: 0;
+    margin: 0 0 10pt;
+    break-inside: auto;
+  }
+
+  #hero {
+    min-height: auto;
+    padding: 0 0 8pt;
+    border-bottom: 1pt solid #cccccc;
+  }
+
+  #hero [data-print-only] h1 {
+    margin: 0;
+    font-size: 20pt;
+    line-height: 1.15;
+  }
+
+  .print-meta {
+    margin-top: 4pt;
+    color: #444444;
+    font-size: 9pt;
+  }
+
+  .print-metrics {
+    margin-top: 5pt;
+    font-size: 9pt;
+  }
+
+  #about h2,
+  #experience h2,
+  #stack h2,
+  #recognition h2,
+  #contact h2 {
+    margin: 0 0 5pt;
+    font-size: 12pt;
+  }
+
+  #about p,
+  #contact p {
+    margin: 0;
+  }
+
+  #experience .space-y-12 {
+    margin-top: 6pt;
+    padding-inline-start: 12pt;
+    display: flex;
+    flex-direction: column;
+    gap: 8pt;
+  }
+
+  #experience h3 {
+    margin: 0;
+    font-size: 11pt;
+  }
+
+  .print-role {
+    break-inside: avoid-page;
+  }
+
+  .print-project {
+    margin-top: 3pt;
+    padding: 3pt 6pt;
+    border: 0.5pt solid #dddddd;
+    break-inside: avoid;
+  }
+
+  .print-project-title {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #111111;
+  }
+
+  .print-project ul,
+  #experience ul,
+  #recognition ul {
+    margin: 3pt 0 0;
+    padding-inline-start: 14pt;
+    list-style: disc;
+  }
+
+  .print-project li,
+  #experience li,
+  #recognition li {
+    margin: 0 0 2pt;
+    font-size: 8.5pt;
+    line-height: 1.35;
+  }
+
+  #stack .print-skills {
+    margin-top: 6pt;
+  }
+
+  #stack .print-skill-group {
+    margin: 0 0 4pt;
+    font-size: 8.5pt;
+  }
+
+  #contact a {
+    color: #111111;
+    text-decoration: none;
+  }
+
+  a,
+  button {
+    color: inherit !important;
+    background: transparent !important;
+    border-color: #cccccc !important;
   }
 }

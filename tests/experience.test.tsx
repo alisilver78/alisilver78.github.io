@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { PreferencesProvider } from '../src/context/PreferencesContext'
 import { Experience } from '../src/components/Experience'
 import { cvByLanguage } from '../src/content'
@@ -46,7 +46,9 @@ describe('Experience timeline', () => {
 
     fireEvent.click(button)
     expect(button).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getByText(/Citizen App \(Shahreman\)/)).toBeVisible()
+    const expandedPanel = document.getElementById(panelId!)
+    expect(expandedPanel).toBeInTheDocument()
+    expect(within(expandedPanel!).getByText(/Citizen App \(Shahreman\)/)).toBeVisible()
   })
 
   it('renders the Persian timeline and project names', () => {
