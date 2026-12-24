@@ -70,7 +70,7 @@ function CvPage() {
     <div className="min-h-screen bg-cv-bg text-cv-ink">
       <Header activeSection={activeSection} onNavigate={handleNavigate} />
       <main>
-        <Hero data={data} />
+        <Hero data={data} onNavigate={handleNavigate} />
         <About data={data} />
         <Experience data={data} />
         <StackExplorer data={data} />

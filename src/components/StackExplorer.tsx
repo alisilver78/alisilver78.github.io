@@ -1,10 +1,17 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import type { CVData, StackGroup } from '../content'
+import type { CVData, Language, StackGroup } from '../content'
 import { usePreferences } from '../context/PreferencesContext'
 import { Reveal } from './Reveal'
 
 const FLOW_GROUPS: StackGroup[] = ['service', 'messaging', 'cache', 'data']
+
+const FLOW_GROUP_LABELS: Record<StackGroup, Record<Language, string>> = {
+  service: { en: 'Service', fa: 'سرویس' },
+  messaging: { en: 'Messaging', fa: 'پیامرسانی' },
+  cache: { en: 'Cache', fa: 'کش' },
+  data: { en: 'Data', fa: 'داده' },
+}
 
 export function StackExplorer({ data }: { data: CVData }) {
   const { language } = usePreferences()
@@ -108,7 +115,7 @@ export function StackExplorer({ data }: { data: CVData }) {
               <div key={flowGroup} className="relative rounded-xl border border-cv-accent/25 bg-cv-surface/70 p-4">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-cv-muted">
-                    {String(index + 1).padStart(2, '0')} / {flowGroup}
+                    {String(index + 1).padStart(2, '0')} / {FLOW_GROUP_LABELS[flowGroup][language]}
                   </span>
                   {index < FLOW_GROUPS.length - 1 && (
                     <span aria-hidden="true" className="hidden text-cv-accent lg:inline">

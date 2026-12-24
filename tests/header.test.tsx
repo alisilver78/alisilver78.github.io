@@ -44,4 +44,12 @@ describe('Header', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Experience' }))
     expect(onNavigate).toHaveBeenCalledWith('experience')
   })
+
+  it('localizes the toggle aria-labels and theme title in Persian', () => {
+    renderHeader()
+    fireEvent.click(screen.getByRole('button', { name: /toggle language/i }))
+    expect(screen.getByRole('button', { name: 'تغییر زبان' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'تغییر تمایز' })).toBeInTheDocument()
+    expect(screen.getByTitle('آب تیره + سیرخ‌ونیل')).toBeInTheDocument()
+  })
 })

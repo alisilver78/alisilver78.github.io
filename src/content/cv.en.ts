@@ -134,7 +134,12 @@ export const cvEn: CVData = {
     },
     {
       name: 'Additional languages',
-      items: ['C', 'C++', 'C#', 'Java'],
+      items: [
+        'C (earlier and academic work)',
+        'C++ (earlier and academic work)',
+        'C# (earlier and academic work)',
+        'Java (earlier and academic work)',
+      ],
     },
   ],
   stackNodes: [

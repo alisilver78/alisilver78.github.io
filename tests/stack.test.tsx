@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import { PreferencesProvider } from '../src/context/PreferencesContext'
+import { PreferencesProvider, usePreferences } from '../src/context/PreferencesContext'
 import { StackExplorer } from '../src/components/StackExplorer'
 import { Recognition } from '../src/components/Recognition'
 import { cvByLanguage } from '../src/content'
@@ -69,6 +69,29 @@ describe('StackExplorer and Recognition', () => {
     for (const node of cvByLanguage.en.stackNodes) {
       expect(within(diagram).getByText(node.label)).toBeInTheDocument()
     }
+  })
+
+  it('renders localized flow group labels in Persian', () => {
+    function Harness() {
+      const { language, toggleLanguage } = usePreferences()
+      return (
+        <>
+          <StackExplorer data={cvByLanguage[language]} />
+          <button onClick={toggleLanguage}>change language</button>
+        </>
+      )
+    }
+    render(
+      <PreferencesProvider>
+        <Harness />
+      </PreferencesProvider>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'change language' }))
+    const diagram = screen.getByTestId('stack-diagram')
+    expect(within(diagram).getByText('01 / سرویس')).toBeInTheDocument()
+    expect(within(diagram).getByText('02 / پیامرسانی')).toBeInTheDocument()
+    expect(within(diagram).getByText('03 / کش')).toBeInTheDocument()
+    expect(within(diagram).getByText('04 / داده')).toBeInTheDocument()
   })
 
   it('renders education and recognition', () => {

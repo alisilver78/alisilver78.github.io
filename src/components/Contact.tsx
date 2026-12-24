@@ -1,8 +1,13 @@
-import { useState } from 'react'
-import type { CVData } from '../content'
+import { useEffect, useRef, useState } from 'react'
+import type { CVData, Language } from '../content'
 import { usePreferences } from '../context/PreferencesContext'
 import { pdfHref } from '../utils/pdf'
 import { Reveal } from './Reveal'
+
+const CONTACT_LINK_LABELS: Record<Language, { email: string; phone: string; linkedin: string; github: string }> = {
+  en: { email: 'Email', phone: 'Phone', linkedin: 'LinkedIn', github: 'GitHub' },
+  fa: { email: 'ایمیل', phone: 'تلفن', linkedin: 'لینکدین', github: 'گیت‌هاب' },
+}
 
 const copyWithFallback = async (text: string): Promise<void> => {
   try {
@@ -24,10 +29,19 @@ const copyWithFallback = async (text: string): Promise<void> => {
 export function Contact({ data }: { data: CVData }) {
   const { language } = usePreferences()
   const [copied, setCopied] = useState(false)
+  const copyResetRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (copyResetRef.current !== null) window.clearTimeout(copyResetRef.current)
+    }
+  }, [])
 
   const handleCopy = () => {
     void copyWithFallback(data.contact.email).then(() => {
       setCopied(true)
+      if (copyResetRef.current !== null) window.clearTimeout(copyResetRef.current)
+      copyResetRef.current = window.setTimeout(() => setCopied(false), 2000)
     })
   }
 
@@ -50,14 +64,18 @@ export function Contact({ data }: { data: CVData }) {
           href={`mailto:${data.contact.email}`}
           className="rounded-xl border border-cv-ink/10 bg-cv-surface/60 p-5 transition-colors hover:border-cv-accent"
         >
-          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-cv-muted">Email</span>
+          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-cv-muted">
+            {CONTACT_LINK_LABELS[language].email}
+          </span>
           <span className="mt-3 block break-all text-sm font-semibold text-cv-ink">{data.contact.email}</span>
         </a>
         <a
           href={`tel:${data.contact.phone.replace(/\s/g, '')}`}
           className="rounded-xl border border-cv-ink/10 bg-cv-surface/60 p-5 transition-colors hover:border-cv-accent"
         >
-          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-cv-muted">Phone</span>
+          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-cv-muted">
+            {CONTACT_LINK_LABELS[language].phone}
+          </span>
           <span className="mt-3 block text-sm font-semibold text-cv-ink" dir="ltr">
             {data.contact.phone}
           </span>
@@ -68,7 +86,9 @@ export function Contact({ data }: { data: CVData }) {
           rel="noopener noreferrer"
           className="rounded-xl border border-cv-ink/10 bg-cv-surface/60 p-5 transition-colors hover:border-cv-accent"
         >
-          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-cv-muted">LinkedIn</span>
+          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-cv-muted">
+            {CONTACT_LINK_LABELS[language].linkedin}
+          </span>
           <span className="mt-3 block break-all text-sm font-semibold text-cv-ink">in/alireza-gholizadean</span>
         </a>
         <a
@@ -77,12 +97,14 @@ export function Contact({ data }: { data: CVData }) {
           rel="noopener noreferrer"
           className="rounded-xl border border-cv-ink/10 bg-cv-surface/60 p-5 transition-colors hover:border-cv-accent"
         >
-          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-cv-muted">GitHub</span>
+          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-cv-muted">
+            {CONTACT_LINK_LABELS[language].github}
+          </span>
           <span className="mt-3 block break-all text-sm font-semibold text-cv-ink">alisilver78</span>
         </a>
       </Reveal>
 
-      <div data-print-hide>
+      <div data-print-hide aria-live="polite">
         <Reveal delay={0.14} className="mt-8 flex flex-wrap gap-3">
         <button
           type="button"

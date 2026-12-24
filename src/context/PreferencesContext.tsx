@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Language } from '../content'
 
 export type Theme = 'lime' | 'cyan'
@@ -14,25 +14,40 @@ interface Preferences {
 
 const PreferencesContext = createContext<Preferences | null>(null)
 
-const readLanguage = (): Language =>
-  localStorage.getItem('cv-language') === 'fa' ? 'fa' : 'en'
+const safeGetItem = (key: string): string | null => {
+  try {
+    return localStorage.getItem(key)
+  } catch {
+    // Storage can throw in Safari with "Block All Cookies".
+    return null
+  }
+}
 
-const readTheme = (): Theme =>
-  localStorage.getItem('cv-theme') === 'cyan' ? 'cyan' : 'lime'
+const safeSetItem = (key: string, value: string): void => {
+  try {
+    localStorage.setItem(key, value)
+  } catch {
+    // Storage can throw in Safari with "Block All Cookies".
+  }
+}
+
+const readLanguage = (): Language => (safeGetItem('cv-language') === 'fa' ? 'fa' : 'en')
+
+const readTheme = (): Theme => (safeGetItem('cv-theme') === 'cyan' ? 'cyan' : 'lime')
 
 export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>(readLanguage)
   const [theme, setTheme] = useState<Theme>(readTheme)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = language
     document.documentElement.dir = language === 'fa' ? 'rtl' : 'ltr'
-    localStorage.setItem('cv-language', language)
+    safeSetItem('cv-language', language)
   }, [language])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme
-    localStorage.setItem('cv-theme', theme)
+    safeSetItem('cv-theme', theme)
   }, [theme])
 
   const value = useMemo<Preferences>(

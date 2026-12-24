@@ -11,7 +11,7 @@ function MetricCard({ metric }: { metric: Metric }) {
   return (
     <div className="rounded-lg border border-cv-accent/25 bg-cv-accent/[0.04] p-4 backdrop-blur-sm sm:p-5">
       <div className="text-2xl font-bold tracking-tight text-cv-ink sm:text-3xl" aria-label={metric.exact}>
-        {formatMetric(count)}
+        {formatMetric(count, metric.value)}
         {metric.suffix}
       </div>
       <div className="mt-1 text-xs text-cv-muted">{metric.label}</div>
@@ -19,7 +19,12 @@ function MetricCard({ metric }: { metric: Metric }) {
   )
 }
 
-export function Hero({ data }: { data: CVData }) {
+interface HeroProps {
+  data: CVData
+  onNavigate?: (id: string) => void
+}
+
+export function Hero({ data, onNavigate }: HeroProps) {
   const { language } = usePreferences()
   const reduced = useReducedMotion()
   const sectionRef = useRef<HTMLElement>(null)
@@ -114,6 +119,11 @@ export function Hero({ data }: { data: CVData }) {
           </a>
           <a
             href="#about"
+            onClick={(event) => {
+              if (!onNavigate) return
+              event.preventDefault()
+              onNavigate('about')
+            }}
             className="rounded-full border border-cv-ink/20 px-6 py-3 text-sm font-medium text-cv-ink transition-colors hover:border-cv-accent hover:text-cv-accent"
           >
             {data.nav.about} ↓

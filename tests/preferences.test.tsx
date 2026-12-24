@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { PreferencesProvider, usePreferences } from '../src/context/PreferencesContext'
 
@@ -62,5 +62,26 @@ describe('PreferencesContext', () => {
     expect(screen.getByTestId('theme')).toHaveTextContent('cyan')
     expect(document.documentElement.dir).toBe('rtl')
     expect(document.documentElement.dataset.theme).toBe('cyan')
+  })
+
+  it('falls back to defaults when storage access throws', () => {
+    vi.stubGlobal('localStorage', {
+      getItem: () => {
+        throw new Error('storage blocked')
+      },
+      setItem: () => {
+        throw new Error('storage blocked')
+      },
+    })
+    try {
+      renderProbe()
+      expect(screen.getByTestId('language')).toHaveTextContent('en')
+      expect(screen.getByTestId('theme')).toHaveTextContent('lime')
+      fireEvent.click(screen.getByRole('button', { name: 'toggle language' }))
+      expect(screen.getByTestId('language')).toHaveTextContent('fa')
+      expect(document.documentElement.dir).toBe('rtl')
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })

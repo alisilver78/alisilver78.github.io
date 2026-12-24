@@ -27,5 +27,5 @@ export function useCountUp(target: number, durationMs = 1200): number {
   return value
 }
 
-export const formatMetric = (value: number): string =>
-  Number.isInteger(value) ? String(value) : value.toFixed(2)
+export const formatMetric = (value: number, target: number): string =>
+  Number.isInteger(target) ? String(Math.round(value)) : value.toFixed(2)

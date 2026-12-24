@@ -58,6 +58,17 @@ describe('Hero and motion primitives', () => {
     expect(screen.getByTestId('hero-pdf-link')).toHaveAttribute('href', '/Alireza_CV.pdf')
   })
 
+  it('invokes onNavigate with the about id for the About control when provided', () => {
+    const onNavigate = vi.fn()
+    render(
+      <PreferencesProvider>
+        <Hero data={cvByLanguage.en} onNavigate={onNavigate} />
+      </PreferencesProvider>,
+    )
+    fireEvent.click(screen.getByRole('link', { name: /About ↓/ }))
+    expect(onNavigate).toHaveBeenCalledWith('about')
+  })
+
   it('mirrors to RTL and renders the Persian statement when language switches', () => {
     renderHero()
     fireEvent.click(screen.getByRole('button', { name: 'change language' }))

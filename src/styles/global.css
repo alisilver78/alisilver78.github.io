@@ -34,6 +34,7 @@ html {
   background-color: var(--cv-bg);
   color: var(--cv-ink);
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -106,6 +107,25 @@ body {
     display: block !important;
   }
 
+  /* Neutralize Framer Motion inline styles so a fresh, unscrolled print
+     contains the full content (no opacity/transform hiding unrevealed items). */
+  main,
+  main * {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+    animation: none !important;
+  }
+
+  #about .print-grid {
+    display: block;
+  }
+
+  #hero [data-print-only] {
+    max-width: none;
+    padding: 0;
+  }
+
   main {
     max-width: none;
     margin: 0;
@@ -169,7 +189,7 @@ body {
   }
 
   .print-role {
-    break-inside: avoid-page;
+    break-inside: auto;
   }
 
   .print-project {

@@ -13,7 +13,7 @@ export function About({ data }: { data: CVData }) {
           </p>
         </Reveal>
       </div>
-      <div className="mt-8 grid gap-10 md:grid-cols-[240px_1fr] md:items-start">
+      <div className="mt-8 grid gap-10 md:grid-cols-[240px_1fr] md:items-start print-grid">
         <Reveal className="relative mx-auto w-48 md:mx-0 md:w-full" data-print-hide>
           <div className="overflow-hidden rounded-xl border border-cv-accent/30 bg-cv-surface">
             <img

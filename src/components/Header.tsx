@@ -5,6 +5,11 @@ import { pdfHref } from '../utils/pdf'
 const SECTIONS = ['hero', 'about', 'experience', 'stack', 'recognition', 'contact'] as const
 const NAV_IDS = ['about', 'experience', 'stack', 'contact'] as const
 
+const THEME_META: Record<'lime' | 'cyan', { en: string; fa: string }> = {
+  lime: { en: 'Deep Ink + Go Cyan', fa: 'آب تیره + سیرخ‌ونیل' },
+  cyan: { en: 'Monochrome + Acid Lime', fa: 'سه‌رنگ + لایم' },
+}
+
 interface HeaderProps {
   activeSection: string
   onNavigate: (id: string) => void
@@ -54,7 +59,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
         <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
-            aria-label="Toggle language"
+            aria-label={language === 'fa' ? 'تغییر زبان' : 'Toggle language'}
             onClick={toggleLanguage}
             className="rounded-full border border-cv-ink/15 px-3 py-1.5 text-xs font-semibold text-cv-ink transition-colors hover:border-cv-accent hover:text-cv-accent"
           >
@@ -62,9 +67,9 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
           </button>
           <button
             type="button"
-            aria-label="Toggle theme"
+            aria-label={language === 'fa' ? 'تغییر تمایز' : 'Toggle theme'}
             onClick={toggleTheme}
-            title={theme === 'lime' ? 'Deep Ink + Go Cyan' : 'Monochrome + Acid Lime'}
+            title={language === 'fa' ? THEME_META[theme].fa : THEME_META[theme].en}
             className="flex items-center gap-1.5 rounded-full border border-cv-ink/15 px-2.5 py-1.5 text-[11px] text-cv-muted transition-colors hover:border-cv-accent hover:text-cv-accent"
           >
             <span
