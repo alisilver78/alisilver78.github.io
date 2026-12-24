@@ -44,6 +44,7 @@ describe('Contact section', () => {
 
   beforeEach(() => {
     localStorage.clear()
+    document.documentElement.lang = 'en'
     writeText.mockReset()
     print.mockClear()
     execCommand.mockReset().mockReturnValue(true)

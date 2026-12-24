@@ -31,7 +31,12 @@ const safeSetItem = (key: string, value: string): void => {
   }
 }
 
-export const readLanguage = (): Language => (safeGetItem('cv-language') === 'fa' ? 'fa' : 'en')
+export const readLanguage = (): Language => {
+  if (safeGetItem('cv-language') === 'fa') return 'fa'
+  // Storage can be blocked (Safari "Block All Cookies"); fall back to the
+  // document attribute, which the provider keeps in sync.
+  return document.documentElement.lang === 'fa' ? 'fa' : 'en'
+}
 
 const readTheme = (): Theme => (safeGetItem('cv-theme') === 'cyan' ? 'cyan' : 'lime')
 

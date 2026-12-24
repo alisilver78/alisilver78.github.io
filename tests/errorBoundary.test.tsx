@@ -87,3 +87,16 @@ describe('ErrorBoundary', () => {
     expect(getPdfLink()).toHaveAttribute('href', '/Alireza_CV.pdf')
   })
 })
+
+  it('links to the Persian CV PDF when html lang is fa even if storage is blocked', () => {
+    vi.stubGlobal('localStorage', {
+      getItem: () => {
+        throw new Error('storage blocked')
+      },
+    })
+    document.documentElement.lang = 'fa'
+
+    renderFallback()
+
+    expect(getPdfLink()).toHaveAttribute('href', '/Alireza_CV_FA.pdf')
+  })
