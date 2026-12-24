@@ -1,8 +1,9 @@
+import { useEffect, useRef } from 'react'
 import { cvByLanguage, type Language } from '../content'
 import { usePreferences } from '../context/PreferencesContext'
 import { pdfHref } from '../utils/pdf'
+import { scrollProgress } from '../utils/scrollProgress'
 
-const SECTIONS = ['hero', 'about', 'experience', 'stack', 'recognition', 'contact'] as const
 const NAV_IDS = ['about', 'experience', 'stack', 'contact'] as const
 
 const THEME_META: Record<'lime' | 'cyan', { en: string; fa: string }> = {
@@ -18,7 +19,31 @@ interface HeaderProps {
 export function Header({ activeSection, onNavigate }: HeaderProps) {
   const { language, theme, toggleLanguage, toggleTheme } = usePreferences()
   const data = cvByLanguage[language]
-  const progress = ((Math.max(0, SECTIONS.indexOf(activeSection as (typeof SECTIONS)[number])) + 1) / SECTIONS.length) * 100
+  const barRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    let frame = 0
+
+    const update = () => {
+      frame = 0
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+      const percent = scrollProgress(window.scrollY, maxScroll)
+      if (barRef.current) barRef.current.style.width = `${percent}%`
+    }
+
+    const requestUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', requestUpdate, { passive: true })
+    window.addEventListener('resize', requestUpdate)
+    return () => {
+      window.removeEventListener('scroll', requestUpdate)
+      window.removeEventListener('resize', requestUpdate)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
 
   return (
     <header
@@ -91,7 +116,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
       </div>
 
       <div data-testid="section-progress" data-active={activeSection} aria-hidden="true" className="h-px w-full bg-cv-ink/10">
-        <div className="h-full bg-cv-accent transition-[width] duration-300" style={{ width: `${progress}%` }} />
+        <div ref={barRef} className="h-full w-0 bg-cv-accent" />
       </div>
     </header>
   )
