@@ -6,16 +6,18 @@ import { pdfHref } from '../utils/pdf'
 import { formatMetric, useCountUp } from '../hooks/useCountUp'
 import { Reveal } from './Reveal'
 
-function MetricCard({ metric }: { metric: Metric }) {
+const displayLink = (url: string) => url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '')
+
+function StatItem({ metric }: { metric: Metric }) {
   const count = useCountUp(metric.value)
   return (
-    <div className="rounded-lg border border-cv-accent/25 bg-cv-accent/[0.04] p-4 backdrop-blur-sm sm:p-5">
-      <div className="text-2xl font-bold tracking-tight text-cv-ink sm:text-3xl" aria-label={metric.exact}>
+    <span>
+      <span aria-label={metric.exact} className="font-semibold text-cv-ink">
         {formatMetric(count, metric.value)}
         {metric.suffix}
-      </div>
-      <div className="mt-1 text-xs text-cv-muted">{metric.label}</div>
-    </div>
+      </span>{' '}
+      <span className="text-cv-muted">{metric.label}</span>
+    </span>
   )
 }
 
@@ -36,9 +38,12 @@ export function Hero({ data, onNavigate }: HeroProps) {
     sectionRef.current.style.setProperty('--spot-y', `${event.clientY - rect.top}px`)
   }
 
-  const words = data.statement.split(' ')
-  const lastWord = words.pop() ?? ''
-  const headWords = words.join(' ')
+  const contactLinks = [
+    { label: data.contact.email, href: `mailto:${data.contact.email}` },
+    { label: data.contact.phone, href: `tel:${data.contact.phone.replace(/\s+/g, '')}` },
+    { label: displayLink(data.contact.linkedin), href: data.contact.linkedin },
+    { label: displayLink(data.contact.github), href: data.contact.github },
+  ]
 
   return (
     <section
@@ -51,19 +56,13 @@ export function Hero({ data, onNavigate }: HeroProps) {
         <div
           aria-hidden="true"
           data-print-hide
-          className="pointer-events-none absolute inset-0 opacity-70"
+          className="pointer-events-none absolute inset-0 opacity-40"
           style={{
             background:
-              'radial-gradient(420px circle at var(--spot-x, 78%) var(--spot-y, 22%), color-mix(in srgb, var(--cv-accent) 14%, transparent), transparent 68%)',
+              'radial-gradient(320px circle at var(--spot-x, 78%) var(--spot-y, 22%), color-mix(in srgb, var(--cv-accent) 14%, transparent), transparent 68%)',
           }}
         />
       )}
-      <div
-        aria-hidden="true"
-        data-print-hide
-        className="pointer-events-none absolute -top-40 end-[-10%] h-[520px] w-[520px] rounded-full opacity-25 blur-3xl"
-        style={{ background: 'radial-gradient(circle, var(--cv-accent), transparent 68%)' }}
-      />
 
       <div data-print-only className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <h1>{data.name}</h1>
@@ -79,36 +78,69 @@ export function Hero({ data, onNavigate }: HeroProps) {
       </div>
 
       <div data-print-hide className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
-        <Reveal>
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-cv-accent sm:text-sm">
-            {data.role}
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
+          <div>
+            <Reveal>
+              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-cv-accent sm:text-sm">
+                {data.role}
+              </p>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-cv-ink sm:text-6xl">
+                {data.name}
+              </h1>
+            </Reveal>
+            <Reveal delay={0.14}>
+              <p className="mt-4 text-lg font-semibold text-cv-accent sm:text-xl">{data.statement}</p>
+            </Reveal>
+            <Reveal delay={0.18}>
+              <p className="mt-2 text-sm text-cv-muted sm:text-base">
+                {data.location} · {data.availability}
+              </p>
+            </Reveal>
+            <Reveal delay={0.24}>
+              <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                {contactLinks.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    dir="ltr"
+                    className="text-cv-ink transition-colors hover:text-cv-accent"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </p>
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.12} className="relative mx-auto w-44 sm:w-52 lg:w-56">
+            <div className="overflow-hidden rounded-xl border border-cv-accent/30 bg-cv-surface">
+              <img src="/photo.jpg" alt={data.name} className="aspect-[3/4] w-full object-cover" />
+            </div>
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-3 -end-3 -z-10 h-16 w-16 rounded-xl border border-cv-accent/40"
+            />
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.28}>
+          <p className="mt-10 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-cv-ink/10 pt-5 text-sm">
+            {data.metrics.map((metric, index) => (
+              <span key={metric.exact} className="flex items-baseline gap-x-3">
+                {index > 0 && (
+                  <span aria-hidden="true" className="text-cv-muted">
+                    ·
+                  </span>
+                )}
+                <StatItem metric={metric} />
+              </span>
+            ))}
           </p>
         </Reveal>
 
-        <Reveal delay={0.08}>
-          <h1 className="max-w-5xl text-5xl font-extrabold leading-[1.04] tracking-tight text-cv-ink sm:text-7xl lg:text-8xl">
-            <span className="sr-only">{data.statement}</span>
-            <span aria-hidden="true">
-              {headWords}{' '}
-              <span className="text-cv-accent">{lastWord}</span>
-            </span>
-          </h1>
-        </Reveal>
-
-        <Reveal delay={0.16} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-          <p className="text-lg font-semibold text-cv-ink">{data.name}</p>
-          <p className="text-sm text-cv-muted">
-            {data.location} · {data.availability}
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.24} className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
-          {data.metrics.map((metric) => (
-            <MetricCard key={metric.exact} metric={metric} />
-          ))}
-        </Reveal>
-
-        <Reveal delay={0.32} className="mt-10 flex flex-wrap items-center gap-3">
+        <Reveal delay={0.34} className="mt-8 flex flex-wrap items-center gap-3">
           <a
             data-testid="hero-pdf-link"
             href={pdfHref(language)}

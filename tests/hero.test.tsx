@@ -1,6 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, renderHook, screen } from '@testing-library/react'
-import { useCountUp } from '../src/hooks/useCountUp'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { Hero } from '../src/components/Hero'
 import { PreferencesProvider, usePreferences } from '../src/context/PreferencesContext'
 import { cvByLanguage } from '../src/content'
@@ -22,7 +21,7 @@ const renderHero = () =>
     </PreferencesProvider>,
   )
 
-describe('Hero and motion primitives', () => {
+describe('Hero as a CV header', () => {
   beforeEach(() => {
     localStorage.clear()
     document.documentElement.lang = 'en'
@@ -43,18 +42,49 @@ describe('Hero and motion primitives', () => {
     )
   })
 
-  it('returns the final value immediately under reduced motion', () => {
-    const { result } = renderHook(() => useCountUp(350))
-    expect(result.current).toBe(350)
+  it('renders the name as the main heading with role and statement sublines', () => {
+    renderHero()
+    // The hero renders two h1s: the screen headline and the print-only header block.
+    for (const heading of screen.getAllByRole('heading', { level: 1 })) {
+      expect(heading).toHaveTextContent('Alireza Mohammad Gholizadegan')
+    }
+    expect(screen.getByText('Backend Engineer | Go and Distributed Systems')).toBeInTheDocument()
+    expect(screen.getByText('Systems that stay up.')).toBeInTheDocument()
+    expect(screen.getByText('Tehran / Ardabil, Iran · Available for remote work')).toBeInTheDocument()
   })
 
-  it('renders the statement, impact metrics, and English PDF link', () => {
+  it('renders the contact row as links', () => {
     renderHero()
-    expect(screen.getByText('Systems that stay up.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'alireza.mg.g@gmail.com' })).toHaveAttribute(
+      'href',
+      'mailto:alireza.mg.g@gmail.com',
+    )
+    expect(screen.getByRole('link', { name: '+98 935 889 8309' })).toHaveAttribute('href', 'tel:+989358898309')
+    expect(screen.getByRole('link', { name: 'github.com/alisilver78' })).toHaveAttribute(
+      'href',
+      'https://github.com/alisilver78',
+    )
+    expect(screen.getByRole('link', { name: 'linkedin.com/in/alireza-gholizadean' })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/alireza-gholizadean/',
+    )
+  })
+
+  it('renders the portrait in the hero', () => {
+    renderHero()
+    expect(screen.getByRole('img', { name: 'Alireza Mohammad Gholizadegan' })).toHaveAttribute('src', '/photo.jpg')
+  })
+
+  it('renders the inline stats line with exact values', () => {
+    renderHero()
     expect(screen.getByText('350%')).toBeInTheDocument()
     expect(screen.getByText('99.99%')).toBeInTheDocument()
     expect(screen.getByText('44k+')).toBeInTheDocument()
     expect(screen.getByLabelText('44,000+')).toBeInTheDocument()
+  })
+
+  it('renders the English PDF link', () => {
+    renderHero()
     expect(screen.getByTestId('hero-pdf-link')).toHaveAttribute('href', '/Alireza_CV.pdf')
   })
 
