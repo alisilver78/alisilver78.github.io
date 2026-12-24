@@ -6,8 +6,8 @@ const SECTIONS = ['hero', 'about', 'experience', 'stack', 'recognition', 'contac
 const NAV_IDS = ['about', 'experience', 'stack', 'contact'] as const
 
 const THEME_META: Record<'lime' | 'cyan', { en: string; fa: string }> = {
-  lime: { en: 'Deep Ink + Go Cyan', fa: 'آب تیره + سیرخ‌ونیل' },
-  cyan: { en: 'Monochrome + Acid Lime', fa: 'سه‌رنگ + لایم' },
+  lime: { en: 'Deep Ink + Go Cyan', fa: 'جوهر عمیق + فیروزه‌ای Go' },
+  cyan: { en: 'Monochrome + Acid Lime', fa: 'تک‌رنگ + لایم اسیدی' },
 }
 
 interface HeaderProps {
@@ -67,7 +67,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
           </button>
           <button
             type="button"
-            aria-label={language === 'fa' ? 'تغییر تمایز' : 'Toggle theme'}
+            aria-label={language === 'fa' ? 'تغییر تم' : 'Toggle theme'}
             onClick={toggleTheme}
             title={language === 'fa' ? THEME_META[theme].fa : THEME_META[theme].en}
             className="flex items-center gap-1.5 rounded-full border border-cv-ink/15 px-2.5 py-1.5 text-[11px] text-cv-muted transition-colors hover:border-cv-accent hover:text-cv-accent"

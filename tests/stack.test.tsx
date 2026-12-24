@@ -71,7 +71,16 @@ describe('StackExplorer and Recognition', () => {
     }
   })
 
-  it('renders localized flow group labels in Persian', () => {
+  it('renders Latin flow group indices in English', () => {
+    renderSections()
+    const diagram = screen.getByTestId('stack-diagram')
+    expect(within(diagram).getByText('01 / Service')).toBeInTheDocument()
+    expect(within(diagram).getByText('02 / Messaging')).toBeInTheDocument()
+    expect(within(diagram).getByText('03 / Cache')).toBeInTheDocument()
+    expect(within(diagram).getByText('04 / Data')).toBeInTheDocument()
+  })
+
+  it('renders localized flow group labels with Persian digits in Persian', () => {
     function Harness() {
       const { language, toggleLanguage } = usePreferences()
       return (
@@ -88,10 +97,12 @@ describe('StackExplorer and Recognition', () => {
     )
     fireEvent.click(screen.getByRole('button', { name: 'change language' }))
     const diagram = screen.getByTestId('stack-diagram')
-    expect(within(diagram).getByText('01 / سرویس')).toBeInTheDocument()
-    expect(within(diagram).getByText('02 / پیامرسانی')).toBeInTheDocument()
-    expect(within(diagram).getByText('03 / کش')).toBeInTheDocument()
-    expect(within(diagram).getByText('04 / داده')).toBeInTheDocument()
+    expect(within(diagram).getByText('۰۱ / سرویس')).toBeInTheDocument()
+    expect(within(diagram).getByText('۰۲ / پیامرسانی')).toBeInTheDocument()
+    expect(within(diagram).getByText('۰۳ / کش')).toBeInTheDocument()
+    expect(within(diagram).getByText('۰۴ / داده')).toBeInTheDocument()
+    // No Latin step indices may survive a language switch.
+    expect(within(diagram).queryByText(/^0\d \//)).not.toBeInTheDocument()
   })
 
   it('renders education and recognition', () => {

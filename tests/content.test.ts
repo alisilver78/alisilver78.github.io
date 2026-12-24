@@ -48,7 +48,34 @@ describe('bilingual CV content', () => {
     const { en, fa } = cvByLanguage
     expect(en.stackNodes.map((node) => node.id)).toEqual(fa.stackNodes.map((node) => node.id))
     expect(en.stackNodes.map((node) => node.group)).toEqual(fa.stackNodes.map((node) => node.group))
-    expect(en.stackNodes.map((node) => node.label.length)).toEqual(fa.stackNodes.map((node) => node.label.length))
+  })
+
+  it('pins the stack node labels per language', () => {
+    const { en, fa } = cvByLanguage
+    expect(en.stackNodes.map((node) => node.label)).toEqual([
+      'Go',
+      'Fiber & Echo',
+      'gRPC',
+      'Kafka',
+      'RabbitMQ',
+      'Redis',
+      'PostgreSQL',
+      'MySQL',
+      'MongoDB',
+      'Elasticsearch',
+    ])
+    expect(fa.stackNodes.map((node) => node.label)).toEqual([
+      'Go',
+      'Fiber و Echo',
+      'gRPC',
+      'Kafka',
+      'RabbitMQ',
+      'Redis',
+      'PostgreSQL',
+      'MySQL',
+      'MongoDB',
+      'Elasticsearch',
+    ])
   })
 
   it('pins the CV impact metrics in both languages', () => {
@@ -73,19 +100,15 @@ describe('bilingual CV content', () => {
     expect(cvByLanguage.fa.metrics.map((metric) => metric.suffix)).toEqual([' ٪', ' ٪', ' هزار+'])
   })
 
-  it('qualifies the additional language items with the CV note', () => {
-    expect(cvByLanguage.en.skillGroups[cvByLanguage.en.skillGroups.length - 1].items).toEqual([
-      'C (earlier and academic work)',
-      'C++ (earlier and academic work)',
-      'C# (earlier and academic work)',
-      'Java (earlier and academic work)',
-    ])
-    expect(cvByLanguage.fa.skillGroups[cvByLanguage.fa.skillGroups.length - 1].items).toEqual([
-      'C (تجربه پیشین و دانشگاهی)',
-      'C++ (تجربه پیشین و دانشگاهی)',
-      'C# (تجربه پیشین و دانشگاهی)',
-      'Java (تجربه پیشین و دانشگاهی)',
-    ])
+  it('moves the CV qualifier into the additional languages group name', () => {
+    expect(cvByLanguage.en.skillGroups.at(-1)).toEqual({
+      name: 'Additional languages (earlier and academic work)',
+      items: ['C', 'C++', 'C#', 'Java'],
+    })
+    expect(cvByLanguage.fa.skillGroups.at(-1)).toEqual({
+      name: 'زبان‌های دیگر (تجربه پیشین و دانشگاهی)',
+      items: ['C', 'C++', 'C#', 'Java'],
+    })
   })
 
   it('has the correct Persian name and no empty content', () => {

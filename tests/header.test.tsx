@@ -45,11 +45,15 @@ describe('Header', () => {
     expect(onNavigate).toHaveBeenCalledWith('experience')
   })
 
-  it('localizes the toggle aria-labels and theme title in Persian', () => {
+  it('localizes the toggle aria-labels and theme titles in Persian', () => {
     renderHeader()
     fireEvent.click(screen.getByRole('button', { name: /toggle language/i }))
     expect(screen.getByRole('button', { name: 'تغییر زبان' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'تغییر تمایز' })).toBeInTheDocument()
-    expect(screen.getByTitle('آب تیره + سیرخ‌ونیل')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'تغییر تم' })).toBeInTheDocument()
+    // "تمایز" (distinctiveness) is not "تم" (theme); the old label must be gone.
+    expect(screen.queryByRole('button', { name: 'تغییر تمایز' })).not.toBeInTheDocument()
+    expect(screen.getByTitle('جوهر عمیق + فیروزه‌ای Go')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'تغییر تم' }))
+    expect(screen.getByTitle('تک‌رنگ + لایم اسیدی')).toBeInTheDocument()
   })
 })

@@ -13,6 +13,14 @@ const FLOW_GROUP_LABELS: Record<StackGroup, Record<Language, string>> = {
   data: { en: 'Data', fa: 'داده' },
 }
 
+const PERSIAN_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'] as const
+
+/** Zero-padded step number using the digits of the active language (01… / ۰۱…). */
+const stepIndex = (step: number, language: Language): string => {
+  const latin = String(step).padStart(2, '0')
+  return language === 'fa' ? latin.replace(/\d/g, (digit) => PERSIAN_DIGITS[Number(digit)]) : latin
+}
+
 export function StackExplorer({ data }: { data: CVData }) {
   const { language } = usePreferences()
   const reduced = useReducedMotion()
@@ -115,7 +123,7 @@ export function StackExplorer({ data }: { data: CVData }) {
               <div key={flowGroup} className="relative rounded-xl border border-cv-accent/25 bg-cv-surface/70 p-4">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-cv-muted">
-                    {String(index + 1).padStart(2, '0')} / {FLOW_GROUP_LABELS[flowGroup][language]}
+                    {stepIndex(index + 1, language)} / {FLOW_GROUP_LABELS[flowGroup][language]}
                   </span>
                   {index < FLOW_GROUPS.length - 1 && (
                     <span aria-hidden="true" className="hidden text-cv-accent lg:inline">

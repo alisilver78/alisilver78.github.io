@@ -176,11 +176,9 @@ body {
   }
 
   #experience .space-y-12 {
+    display: block;
     margin-top: 6pt;
     padding-inline-start: 12pt;
-    display: flex;
-    flex-direction: column;
-    gap: 8pt;
   }
 
   #experience h3 {
@@ -189,7 +187,12 @@ body {
   }
 
   .print-role {
+    margin: 0 0 8pt;
     break-inside: auto;
+  }
+
+  #experience .print-role > div {
+    break-after: avoid;
   }
 
   .print-project {

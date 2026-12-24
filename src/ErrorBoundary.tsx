@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
+import { pdfHref } from './utils/pdf'
 
 interface ErrorBoundaryProps {
   children: ReactNode
@@ -21,11 +22,29 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   render(): ReactNode {
     if (this.state.hasError) {
+      // Last resort, rendered outside the preferences provider: English only,
+      // with a way back (reload) and a way to the CV without the app (PDF).
       return (
         <div role="alert" className="flex min-h-screen items-center justify-center bg-cv-bg p-8 text-center">
           <div>
             <h1 className="text-xl font-bold">Something went wrong</h1>
             <p className="mt-2 text-sm text-cv-muted">The CV could not be displayed.</p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="rounded-full border border-cv-ink/20 px-5 py-2.5 text-sm font-semibold text-cv-ink transition-colors hover:border-cv-accent hover:text-cv-accent"
+              >
+                Reload
+              </button>
+              <a
+                href={pdfHref('en')}
+                download
+                className="rounded-full bg-cv-accent px-5 py-2.5 text-sm font-bold text-cv-bg transition-transform hover:-translate-y-0.5"
+              >
+                Download CV (PDF)
+              </a>
+            </div>
           </div>
         </div>
       )

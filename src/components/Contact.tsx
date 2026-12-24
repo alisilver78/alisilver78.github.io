@@ -9,20 +9,31 @@ const CONTACT_LINK_LABELS: Record<Language, { email: string; phone: string; link
   fa: { email: 'ایمیل', phone: 'تلفن', linkedin: 'لینکدین', github: 'گیت‌هاب' },
 }
 
-const copyWithFallback = async (text: string): Promise<void> => {
+/** Legacy fallback for contexts without the async Clipboard API. Never throws. */
+const copyWithExecCommand = (text: string): boolean => {
+  const field = document.createElement('textarea')
   try {
-    await navigator.clipboard.writeText(text)
-    return
-  } catch {
-    const field = document.createElement('textarea')
     field.value = text
     field.setAttribute('readonly', '')
     field.style.position = 'fixed'
     field.style.opacity = '0'
     document.body.appendChild(field)
     field.select()
-    document.execCommand('copy')
-    document.body.removeChild(field)
+    return document.execCommand('copy')
+  } catch {
+    return false
+  } finally {
+    field.remove()
+  }
+}
+
+/** Resolves true only when a copy actually succeeded. */
+const copyWithFallback = async (text: string): Promise<boolean> => {
+  try {
+    await navigator.clipboard.writeText(text)
+    return true
+  } catch {
+    return copyWithExecCommand(text)
   }
 }
 
@@ -38,7 +49,8 @@ export function Contact({ data }: { data: CVData }) {
   }, [])
 
   const handleCopy = () => {
-    void copyWithFallback(data.contact.email).then(() => {
+    void copyWithFallback(data.contact.email).then((ok) => {
+      if (!ok) return
       setCopied(true)
       if (copyResetRef.current !== null) window.clearTimeout(copyResetRef.current)
       copyResetRef.current = window.setTimeout(() => setCopied(false), 2000)
@@ -108,7 +120,6 @@ export function Contact({ data }: { data: CVData }) {
         <Reveal delay={0.14} className="mt-8 flex flex-wrap gap-3">
         <button
           type="button"
-          aria-label={language === 'fa' ? 'کپی ایمیل' : 'Copy email'}
           onClick={handleCopy}
           className="rounded-full border border-cv-ink/20 px-5 py-2.5 text-sm font-semibold text-cv-ink transition-colors hover:border-cv-accent hover:text-cv-accent"
         >

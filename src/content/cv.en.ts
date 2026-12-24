@@ -133,13 +133,8 @@ export const cvEn: CVData = {
       items: ['Angular', 'React', 'Next.js', 'JavaScript', 'PWA'],
     },
     {
-      name: 'Additional languages',
-      items: [
-        'C (earlier and academic work)',
-        'C++ (earlier and academic work)',
-        'C# (earlier and academic work)',
-        'Java (earlier and academic work)',
-      ],
+      name: 'Additional languages (earlier and academic work)',
+      items: ['C', 'C++', 'C#', 'Java'],
     },
   ],
   stackNodes: [
