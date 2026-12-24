@@ -191,7 +191,9 @@ body {
     break-inside: auto;
   }
 
-  #experience .print-role > div {
+  /* Company/period row and the role title (a sibling <p>) must both stay
+     attached to the content that follows, or a title strands at a page foot. */
+  #experience .print-role > div, #experience .print-role > p {
     break-after: avoid;
   }
 

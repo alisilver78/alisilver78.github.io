@@ -235,7 +235,10 @@ describe('Contact section', () => {
     expect(role).toContain('margin: 0 0 8pt')
     expect(role).toContain('break-inside: auto')
 
-    // A role heading must stay attached to the content that follows it.
-    expect(printRule(printBlock, '#experience .print-role > div')).toContain('break-after: avoid')
+    // A role heading must stay attached to the content that follows it. The
+    // company/period row alone is not enough: the role title is a sibling <p>,
+    // so without it the title is what gets stranded at the bottom of a page.
+    const keepWithNext = '#experience .print-role > div, #experience .print-role > p'
+    expect(printRule(printBlock, keepWithNext)).toContain('break-after: avoid')
   })
 })

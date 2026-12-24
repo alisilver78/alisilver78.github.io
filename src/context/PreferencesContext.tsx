@@ -31,7 +31,7 @@ const safeSetItem = (key: string, value: string): void => {
   }
 }
 
-const readLanguage = (): Language => (safeGetItem('cv-language') === 'fa' ? 'fa' : 'en')
+export const readLanguage = (): Language => (safeGetItem('cv-language') === 'fa' ? 'fa' : 'en')
 
 const readTheme = (): Theme => (safeGetItem('cv-theme') === 'cyan' ? 'cyan' : 'lime')
 

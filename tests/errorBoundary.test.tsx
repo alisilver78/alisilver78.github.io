@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { ErrorBoundary } from '../src/ErrorBoundary'
 
@@ -13,7 +13,13 @@ const renderFallback = () =>
     </ErrorBoundary>,
   )
 
+const getPdfLink = () => screen.getByRole('link', { name: /download cv \(pdf\)/i })
+
 describe('ErrorBoundary', () => {
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
   afterEach(() => {
     vi.unstubAllGlobals()
   })
@@ -45,12 +51,39 @@ describe('ErrorBoundary', () => {
     expect(reload).toHaveBeenCalledTimes(1)
   })
 
-  it('links straight to the CV PDF download in the fallback', () => {
+  it('links straight to the English CV PDF download when no language is persisted', () => {
     renderFallback()
 
-    const pdf = screen.getByRole('link', { name: /download cv \(pdf\)/i })
+    const pdf = getPdfLink()
 
     expect(pdf).toHaveAttribute('href', '/Alireza_CV.pdf')
     expect(pdf).toHaveAttribute('download')
+  })
+
+  it('links to the Persian CV PDF when Persian is the persisted language', () => {
+    // A Persian visitor must never be handed the English PDF. The fallback is
+    // rendered outside the preferences provider, so <html lang> still holds the
+    // static value from index.html and cannot be trusted; only storage knows.
+    document.documentElement.lang = 'en'
+    localStorage.setItem('cv-language', 'fa')
+
+    renderFallback()
+
+    const pdf = getPdfLink()
+
+    expect(pdf).toHaveAttribute('href', '/Alireza_CV_FA.pdf')
+    expect(pdf).toHaveAttribute('download')
+  })
+
+  it('falls back to the English CV PDF when storage access throws', () => {
+    vi.stubGlobal('localStorage', {
+      getItem: () => {
+        throw new Error('storage blocked')
+      },
+    })
+
+    renderFallback()
+
+    expect(getPdfLink()).toHaveAttribute('href', '/Alireza_CV.pdf')
   })
 })
