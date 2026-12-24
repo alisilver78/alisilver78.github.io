@@ -45,7 +45,13 @@ body {
 }
 
 [dir="rtl"] {
-  font-family: "Vazirmatn", "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Vazirmatn", "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Vazirmatn", "Space Grotesk", system-ui, sans-serif;
+  font-family: var(--font-body);
+}
+
+[dir="rtl"] body {
+  font-family: var(--font-body);
 }
 
 :focus-visible {
