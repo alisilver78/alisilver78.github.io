@@ -2,17 +2,13 @@ import type { CVData } from './types'
 
 export const cvEn: CVData = {
   name: 'Alireza Mohammad Gholizadegan',
-  role: 'Backend Engineer | Go and Distributed Systems',
+  role: 'Software Engineer | Backend Engineer',
   location: 'Tehran / Ardabil, Iran',
   availability: 'Available for remote work',
-  statement: 'Systems that stay up.',
+  statement: 'Focused on building reliable backend services with Go.',
   summary:
     'Senior backend engineer and team lead with experience since 2022 building Go services for financial, telecom and municipal platforms. Skilled in distributed systems, event-driven services and database performance. Leads cross-functional delivery while contributing directly to architecture and implementation.',
-  metrics: [
-    { value: 350, suffix: '%', label: 'Form Maker throughput', exact: '350%' },
-    { value: 99.99, suffix: '%', label: 'uptime over two years', exact: '99.99%' },
-    { value: 44, suffix: 'k+', label: 'node upserts in under four minutes', exact: '44,000+' },
-  ],
+  focusAreas: ['Go', 'Full-Stack', 'Frontend', 'AI-Assisted Development'],
   roles: [
     {
       company: 'AEC',

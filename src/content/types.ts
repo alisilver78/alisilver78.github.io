@@ -1,12 +1,5 @@
 export type Language = 'en' | 'fa'
 
-export interface Metric {
-  value: number
-  suffix: string
-  label: string
-  exact: string
-}
-
 export interface Project {
   name: string
   bullets: string[]
@@ -54,7 +47,7 @@ export interface CVData {
   availability: string
   statement: string
   summary: string
-  metrics: Metric[]
+  focusAreas: string[]
   roles: Role[]
   skillGroups: SkillGroup[]
   stackNodes: StackNode[]

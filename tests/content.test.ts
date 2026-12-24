@@ -78,12 +78,16 @@ describe('bilingual CV content', () => {
     ])
   })
 
-  it('pins the CV impact metrics in both languages', () => {
-    for (const lang of ['en', 'fa'] as const) {
-      const metrics = cvByLanguage[lang].metrics
-      expect(metrics.length).toBe(3)
-      expect(metrics.map((m) => m.exact)).toEqual(['350%', '99.99%', '44,000+'])
-    }
+  it('pins the hero role and statement in both languages', () => {
+    expect(cvByLanguage.en.role).toBe('Software Engineer | Backend Engineer')
+    expect(cvByLanguage.fa.role).toBe('مهندس نرم‌افزار | مهندس بک‌اند')
+    expect(cvByLanguage.en.statement).toBe('Focused on building reliable backend services with Go.')
+    expect(cvByLanguage.fa.statement).toBe('متمرکز بر ساخت سرویس‌های بک‌اند پایدار با Go.')
+  })
+
+  it('pins the focus areas in both languages', () => {
+    expect(cvByLanguage.en.focusAreas).toEqual(['Go', 'Full-Stack', 'Frontend', 'AI-Assisted Development'])
+    expect(cvByLanguage.fa.focusAreas).toEqual(['Go', 'فول‌استک', 'فرانت‌اند', 'توسعه با کمک هوش مصنوعی'])
   })
 
   it('pins contact details in both languages', () => {
@@ -94,10 +98,6 @@ describe('bilingual CV content', () => {
       expect(contact.linkedin).toBe('https://www.linkedin.com/in/alireza-gholizadean/')
       expect(contact.github).toBe('https://github.com/alisilver78')
     }
-  })
-
-  it('pads the Persian metric suffixes with a leading space', () => {
-    expect(cvByLanguage.fa.metrics.map((metric) => metric.suffix)).toEqual([' ٪', ' ٪', ' هزار+'])
   })
 
   it('moves the CV qualifier into the additional languages group name', () => {

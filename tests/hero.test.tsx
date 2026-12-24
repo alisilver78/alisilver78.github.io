@@ -48,8 +48,8 @@ describe('Hero as a CV header', () => {
     for (const heading of screen.getAllByRole('heading', { level: 1 })) {
       expect(heading).toHaveTextContent('Alireza Mohammad Gholizadegan')
     }
-    expect(screen.getByText('Backend Engineer | Go and Distributed Systems')).toBeInTheDocument()
-    expect(screen.getByText('Systems that stay up.')).toBeInTheDocument()
+    expect(screen.getByText('Software Engineer | Backend Engineer')).toBeInTheDocument()
+    expect(screen.getByText('Focused on building reliable backend services with Go.')).toBeInTheDocument()
     expect(screen.getByText('Tehran / Ardabil, Iran · Available for remote work')).toBeInTheDocument()
   })
 
@@ -75,12 +75,13 @@ describe('Hero as a CV header', () => {
     expect(screen.getByRole('img', { name: 'Alireza Mohammad Gholizadegan' })).toHaveAttribute('src', '/photo.jpg')
   })
 
-  it('renders the inline stats line with exact values', () => {
+  it('renders the focus areas strip instead of impact metrics', () => {
     renderHero()
-    expect(screen.getByText('350%')).toBeInTheDocument()
-    expect(screen.getByText('99.99%')).toBeInTheDocument()
-    expect(screen.getByText('44k+')).toBeInTheDocument()
-    expect(screen.getByLabelText('44,000+')).toBeInTheDocument()
+    expect(screen.queryByLabelText('44,000+')).not.toBeInTheDocument()
+    expect(screen.getByText('Go')).toBeInTheDocument()
+    expect(screen.getByText('Full-Stack')).toBeInTheDocument()
+    expect(screen.getByText('Frontend')).toBeInTheDocument()
+    expect(screen.getByText('AI-Assisted Development')).toBeInTheDocument()
   })
 
   it('renders the English PDF link', () => {
@@ -103,7 +104,10 @@ describe('Hero as a CV header', () => {
     renderHero()
     fireEvent.click(screen.getByRole('button', { name: 'change language' }))
     expect(document.documentElement.dir).toBe('rtl')
-    expect(screen.getByText('سیستمی که پایدار می‌ماند.')).toBeInTheDocument()
+    expect(screen.getByText('متمرکز بر ساخت سرویس‌های بک‌اند پایدار با Go.')).toBeInTheDocument()
+    expect(screen.getByText('مهندس نرم‌افزار | مهندس بک‌اند')).toBeInTheDocument()
+    expect(screen.getByText('فول‌استک')).toBeInTheDocument()
+    expect(screen.getByText('توسعه با کمک هوش مصنوعی')).toBeInTheDocument()
     expect(screen.getByTestId('hero-pdf-link')).toHaveAttribute('href', '/Alireza_CV_FA.pdf')
   })
 })

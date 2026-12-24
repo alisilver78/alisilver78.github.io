@@ -1,25 +1,11 @@
 import { useRef, type MouseEvent } from 'react'
 import { useReducedMotion } from 'framer-motion'
-import type { CVData, Metric } from '../content'
+import type { CVData } from '../content'
 import { usePreferences } from '../context/PreferencesContext'
 import { pdfHref } from '../utils/pdf'
-import { formatMetric, useCountUp } from '../hooks/useCountUp'
 import { Reveal } from './Reveal'
 
 const displayLink = (url: string) => url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '')
-
-function StatItem({ metric }: { metric: Metric }) {
-  const count = useCountUp(metric.value)
-  return (
-    <span>
-      <span aria-label={metric.exact} className="font-semibold text-cv-ink">
-        {formatMetric(count, metric.value)}
-        {metric.suffix}
-      </span>{' '}
-      <span className="text-cv-muted">{metric.label}</span>
-    </span>
-  )
-}
 
 interface HeroProps {
   data: CVData
@@ -72,8 +58,8 @@ export function Hero({ data, onNavigate }: HeroProps) {
         <p className="print-meta" dir="ltr">
           {data.contact.email} · {data.contact.phone} · {data.contact.linkedin} · {data.contact.github}
         </p>
-        <p className="print-metrics">
-          {data.metrics.map((metric) => `${metric.exact} ${metric.label}`).join(' · ')}
+        <p className="print-focus">
+          {data.focusAreas.join(' · ')}
         </p>
       </div>
 
@@ -127,14 +113,14 @@ export function Hero({ data, onNavigate }: HeroProps) {
 
         <Reveal delay={0.28}>
           <p className="mt-10 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-cv-ink/10 pt-5 text-sm">
-            {data.metrics.map((metric, index) => (
-              <span key={metric.exact} className="flex items-baseline gap-x-3">
+            {data.focusAreas.map((area, index) => (
+              <span key={area} className="flex items-baseline gap-x-3">
                 {index > 0 && (
                   <span aria-hidden="true" className="text-cv-muted">
                     ·
                   </span>
                 )}
-                <StatItem metric={metric} />
+                <span className="font-medium text-cv-ink">{area}</span>
               </span>
             ))}
           </p>
